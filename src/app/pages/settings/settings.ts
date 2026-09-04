@@ -1,11 +1,7 @@
-import { ChangeDetectionStrategy, Component, afterNextRender, effect, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, inject, signal } from '@angular/core';
 
+import { InstallService } from '../../core/install';
 import { IntakeStore } from '../../core/store';
-
-/** Chrome's install prompt event. Not in lib.dom, so declared here. */
-interface BeforeInstallPromptEvent extends Event {
-  prompt(): Promise<void>;
-}
 
 @Component({
   selector: 'app-settings',
@@ -15,14 +11,11 @@ interface BeforeInstallPromptEvent extends Event {
 })
 export class SettingsPage {
   protected readonly store = inject(IntakeStore);
+  protected readonly install = inject(InstallService);
 
   protected readonly caffeine = signal('');
   protected readonly sugar = signal('');
   protected readonly saved = signal(false);
-
-  protected readonly installEvent = signal<BeforeInstallPromptEvent | null>(null);
-  protected readonly standalone = signal(false);
-  protected readonly ios = signal(false);
 
   constructor() {
     // Targets arrive after the first request, so mirror them into the inputs
@@ -31,18 +24,6 @@ export class SettingsPage {
       const s = this.store.settings();
       this.caffeine.set(String(s.caffeineTargetMg));
       this.sugar.set(String(s.sugarTargetG));
-    });
-
-    afterNextRender(() => {
-      window.addEventListener('beforeinstallprompt', (e) => {
-        e.preventDefault();
-        this.installEvent.set(e as BeforeInstallPromptEvent);
-      });
-      const nav = navigator as Navigator & { standalone?: boolean };
-      this.standalone.set(
-        window.matchMedia('(display-mode: standalone)').matches || nav.standalone === true,
-      );
-      this.ios.set(/iphone|ipad|ipod/i.test(navigator.userAgent));
     });
   }
 
@@ -64,12 +45,5 @@ export class SettingsPage {
     });
     this.saved.set(ok);
     if (ok) setTimeout(() => this.saved.set(false), 2500);
-  }
-
-  protected async install(): Promise<void> {
-    const ev = this.installEvent();
-    if (!ev) return;
-    await ev.prompt();
-    this.installEvent.set(null);
   }
 }

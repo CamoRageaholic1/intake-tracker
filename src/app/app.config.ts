@@ -12,7 +12,10 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(withFetch()),
     provideServiceWorker('ngsw-worker.js', {
       enabled: !isDevMode(),
-      registrationStrategy: 'registerWhenStable:30000',
+      // Register at once rather than waiting for the app to settle, so the
+      // shell is cached and Chrome's install criteria are met on the first
+      // visit, not thirty seconds into it.
+      registrationStrategy: 'registerImmediately',
     }),
   ],
 };
