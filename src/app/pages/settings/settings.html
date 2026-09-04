@@ -22,15 +22,15 @@
 
     <div class="panel stack install">
       <h2 class="eyebrow">On your phone</h2>
-      @if (standalone()) {
+      @if (install.standalone() || install.installed()) {
         <p class="dim">You are running the installed app. Nothing else to do.</p>
-      } @else if (installEvent()) {
+      } @else if (install.promptEvent()) {
         <p class="dim">Install it as an app so it opens from the home screen without the browser chrome.</p>
-        <button type="button" class="btn btn--ghost btn--block" (click)="install()">Install</button>
-      } @else if (ios()) {
+        <button type="button" class="btn btn--ghost btn--block" (click)="install.install()">Install</button>
+      } @else if (install.ios()) {
         <p class="dim">In Safari, tap the Share button, then <strong>Add to Home Screen</strong>. It opens full screen and works offline for the parts it has already seen.</p>
       } @else {
-        <p class="dim">In Chrome or Edge, open the browser menu and choose <strong>Install app</strong> or <strong>Add to Home screen</strong>.</p>
+        <p class="dim">In Chrome, tap the <strong>⋮</strong> menu at the top right and choose <strong>Install app</strong> or <strong>Add to Home screen</strong>. Chrome only offers a button here on some visits; the menu always works.</p>
       }
     </div>
 
