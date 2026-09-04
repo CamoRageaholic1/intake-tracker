@@ -1,0 +1,88 @@
+/* ==========================================================================
+   TOKENS
+   Design primitives for camozeroday.dev. Every value in the stylesheet layer
+   resolves back to something declared here. Nothing else defines a raw color.
+   Source of truth: docs/DESIGN.md
+   ========================================================================== */
+
+:root {
+  /* ---- Surfaces and hairlines ------------------------------------------ */
+  --ink-900: #05070d;   /* page ground */
+  --ink-800: #090d17;   /* raised panel / header */
+  --ink-700: #0e1421;   /* card surface */
+  --ink-600: #141b2b;   /* card hover */
+  --line: #1e2739;      /* hairline */
+  --line-hi: #2c3850;   /* hairline, emphasized */
+
+  /* ---- Text ------------------------------------------------------------ */
+  --text: #e9eef8;      /* primary text */
+  --text-dim: #94a2bd;  /* secondary text */
+  --text-mute: #707e99; /* captions, axis labels */
+
+  /* ---- Accents and status ---------------------------------------------- */
+  --sm-yellow: #f7c948; /* primary accent, single-mode jacket yellow */
+  --sm-dim: #a8871f;    /* accent, muted */
+  --signal: #22d3ee;    /* secondary accent, trace curve */
+  --ok: #34d399;        /* status: running */
+  --warn: #fb923c;      /* status: building */
+
+  /* ---- TIA-598 strand colors, fiber position 1 through 12 -------------- */
+  --f1: #3b82f6;    /* blue */
+  --f2: #fb923c;    /* orange */
+  --f3: #34d399;    /* green */
+  --f4: #b57e5a;    /* brown */
+  --f5: #94a3b8;    /* slate */
+  --f6: #f1f5f9;    /* white */
+  --f7: #f87171;    /* red */
+  --f8: #6b7280;    /* black */
+  --f9: #f7c948;    /* yellow */
+  --f10: #a78bfa;   /* violet */
+  --f11: #f472b6;   /* rose */
+  --f12: #22d3ee;   /* aqua */
+
+  /* ---- Type families ---------------------------------------------------
+     One superfamily across three roles. Fallbacks are real, so the page
+     still reads correctly before the webfont swaps in.                     */
+  --font-display: 'IBM Plex Sans Condensed', 'IBM Plex Sans', ui-sans-serif,
+    system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system,
+    'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo,
+    Consolas, 'Liberation Mono', monospace;
+
+  /* ---- Type scale ------------------------------------------------------ */
+  --fs-hero: clamp(2.6rem, 6.4vw, 5rem);
+  --fs-h1: clamp(2rem, 4vw, 3rem);
+  --fs-h2: clamp(1.45rem, 2.6vw, 2rem);
+  --fs-h3: 1.125rem;
+  --fs-body: 1.0625rem;
+  --fs-sm: 0.875rem;
+  --fs-xs: 0.75rem;
+
+  /* ---- Space ----------------------------------------------------------- */
+  --s1: 0.25rem;
+  --s2: 0.5rem;
+  --s3: 0.75rem;
+  --s4: 1rem;
+  --s5: 1.5rem;
+  --s6: 2rem;
+  --s7: 3rem;
+  --s8: 4rem;
+  --s9: 6rem;
+  --s10: 8rem;
+
+  /* ---- Measure --------------------------------------------------------- */
+  --maxw: 1180px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+
+  /* ---- Radius ---------------------------------------------------------- */
+  --r-sm: 3px;
+  --r: 6px;
+  --r-lg: 10px;
+
+  /* ---- Motion ---------------------------------------------------------- */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --t-fast: 160ms;
+  --t-mid: 320ms;
+  --t-slow: 900ms;
+}

@@ -1,0 +1,117 @@
+<section class="section">
+  <div class="shell stack">
+    <div class="row-between">
+      <h1 class="heading">Add a drink</h1>
+      <button type="button" class="chip" [attr.aria-pressed]="customMode()" (click)="toggleCustom()">
+        {{ customMode() ? 'Catalog' : 'Custom' }}
+      </button>
+    </div>
+    @if (!store.isToday()) {
+      <p class="mute mono add-note">Logging to {{ store.date() }}</p>
+    }
+
+    @if (customMode()) {
+      <form class="panel stack custom" (submit)="$event.preventDefault(); logCustom()">
+        <div class="field">
+          <label class="field-label mono" for="c-name">Name</label>
+          <input id="c-name" class="input" [value]="cName()" (input)="onField(cName, $event)" placeholder="What was it" autocomplete="off" />
+        </div>
+        <div class="field">
+          <span class="field-label mono">Category</span>
+          <div class="chips">
+            @for (c of categories; track c) {
+              <button type="button" class="chip cat" [style.--cat]="catColor(c)" [attr.aria-pressed]="cCat() === c" (click)="cCat.set(c)">{{ categoryLabel[c] }}</button>
+            }
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label class="field-label mono" for="c-caff">Caffeine, mg</label>
+            <input id="c-caff" class="input mono" type="number" inputmode="decimal" min="0" max="2000" step="0.1" [value]="cCaffeine()" (input)="onField(cCaffeine, $event)" />
+          </div>
+          <div class="field">
+            <label class="field-label mono" for="c-sug">Sugar, g</label>
+            <input id="c-sug" class="input mono" type="number" inputmode="decimal" min="0" max="1000" step="0.1" [value]="cSugar()" (input)="onField(cSugar, $event)" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label class="field-label mono" for="c-serv">Serving</label>
+            <input id="c-serv" class="input" [value]="cServing()" (input)="onField(cServing, $event)" placeholder="12 oz can" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label class="field-label mono" for="c-time">Time</label>
+            <input id="c-time" class="input mono" type="time" [value]="time()" (input)="onTime($event)" />
+          </div>
+        </div>
+        <button type="submit" class="btn btn--primary btn--block" [disabled]="!customValid() || store.saving()">
+          {{ store.saving() ? 'Saving' : 'Log it' }}
+        </button>
+      </form>
+    } @else {
+      @if (selected(); as d) {
+        <div class="panel stack confirm" [style.--cat]="catColor(d.category)">
+          <div class="row-between">
+            <div>
+              <strong class="confirm-name">{{ d.name }}</strong>
+              <span class="choice-meta mono">{{ d.brand }} · {{ trim(d.servingOz) }} oz{{ d.isEstimated ? ' · estimated' : '' }}</span>
+            </div>
+            <button type="button" class="icon-btn" (click)="clear()" aria-label="Choose a different drink">×</button>
+          </div>
+          <div class="field">
+            <span class="field-label mono">Servings</span>
+            <div class="chips">
+              @for (m of multipliers; track m) {
+                <button type="button" class="chip" [attr.aria-pressed]="multiplier() === m" (click)="multiplier.set(m)">{{ trim(m) }}×</button>
+              }
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label class="field-label mono" for="s-time">Time</label>
+              <input id="s-time" class="input mono" type="time" [value]="time()" (input)="onTime($event)" />
+            </div>
+            @if (preview(); as p) {
+              <div class="field">
+                <span class="field-label mono">This entry</span>
+                <span class="confirm-nums mono">{{ p.caffeineMg }} mg caffeine · {{ p.sugarG }} g sugar</span>
+              </div>
+            }
+          </div>
+          <button type="button" class="btn btn--primary btn--block" (click)="logSelected()" [disabled]="store.saving()">
+            {{ store.saving() ? 'Saving' : 'Log it' }}
+          </button>
+        </div>
+      }
+
+      <input class="input" type="search" [value]="query()" (input)="onQuery($event)" placeholder="Search the catalog" aria-label="Search the catalog" autocomplete="off" />
+
+      <div class="chips" role="group" aria-label="Category">
+        <button type="button" class="chip" [attr.aria-pressed]="cat() === 'all'" (click)="cat.set('all')">All</button>
+        @for (c of categories; track c) {
+          <button type="button" class="chip cat" [style.--cat]="catColor(c)" [attr.aria-pressed]="cat() === c" (click)="cat.set(c)">{{ categoryLabel[c] }}</button>
+        }
+      </div>
+
+      @if (store.catalog().length === 0) {
+        <p class="mute mono">Loading the catalog</p>
+      } @else {
+        <ul class="choice-list" aria-label="Drinks">
+          @for (d of results(); track d.id) {
+            <li>
+              <button type="button" class="choice" [style.--cat]="catColor(d.category)" (click)="select(d)">
+                <span>
+                  <span class="choice-name">{{ d.name }}</span>
+                  <span class="choice-meta mono">{{ d.brand }} · {{ trim(d.servingOz) }} oz{{ d.isPopular ? ' · popular' : '' }}</span>
+                </span>
+                <span class="choice-nums mono">{{ d.caffeineMg }} mg<br />{{ d.sugarG }} g</span>
+              </button>
+            </li>
+          } @empty {
+            <li class="dim">Nothing in the catalog matches. Try Custom.</li>
+          }
+        </ul>
+      }
+    }
+  </div>
+</section>

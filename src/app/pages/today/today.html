@@ -1,0 +1,73 @@
+<section class="section">
+  <div class="shell stack-lg">
+    <header class="day-nav">
+      <button type="button" class="icon-btn" (click)="store.prevDay()" aria-label="Previous day">‹</button>
+      <div class="day-heading">
+        <h1 class="heading">{{ label() }}</h1>
+        <span class="day-date mono">{{ store.date() }}</span>
+      </div>
+      <button type="button" class="icon-btn" (click)="store.nextDay()" [disabled]="store.isToday()" aria-label="Next day">›</button>
+    </header>
+
+    @if (!store.isToday()) {
+      <button type="button" class="link mono day-today" (click)="store.goToday()">Back to today</button>
+    }
+
+    <div class="readouts" aria-live="polite">
+      <div class="readout" [class.over]="store.caffeineRatio() > 1">
+        <span class="readout-label mono">Caffeine</span>
+        <span class="readout-value">
+          <span>{{ store.caffeineTotal() }}</span>
+          <span class="unit mono">mg</span>
+        </span>
+        <div class="bar" role="progressbar" [attr.aria-valuenow]="store.caffeineTotal()" aria-valuemin="0" [attr.aria-valuemax]="store.settings().caffeineTargetMg" aria-label="Caffeine toward target">
+          <div class="bar-fill" [style.width.%]="pct(store.caffeineRatio())"></div>
+        </div>
+        <span class="readout-sub mono">
+          @if (store.caffeineRatio() > 1) {
+            over the {{ store.settings().caffeineTargetMg }} mg target
+          } @else {
+            {{ store.caffeineRemaining() }} mg left of {{ store.settings().caffeineTargetMg }}
+          }
+        </span>
+      </div>
+
+      <div class="readout" [class.over]="store.sugarRatio() > 1">
+        <span class="readout-label mono">Sugar</span>
+        <span class="readout-value">
+          <span>{{ store.sugarTotal() }}</span>
+          <span class="unit mono">g</span>
+        </span>
+        <div class="bar" role="progressbar" [attr.aria-valuenow]="store.sugarTotal()" aria-valuemin="0" [attr.aria-valuemax]="store.settings().sugarTargetG" aria-label="Sugar toward target">
+          <div class="bar-fill" [style.width.%]="pct(store.sugarRatio())"></div>
+        </div>
+        <span class="readout-sub mono">of {{ store.settings().sugarTargetG }} g</span>
+      </div>
+    </div>
+
+    <a class="btn btn--primary btn--block" routerLink="/add">Add a drink</a>
+
+    <div>
+      <h2 class="eyebrow">Entries</h2>
+      @if (store.loading()) {
+        <p class="mute mono">Loading</p>
+      } @else if (store.logs().length === 0) {
+        <p class="dim">Nothing logged for this day.</p>
+      } @else {
+        <ul class="entries">
+          @for (e of store.logs(); track e.id) {
+            <li class="entry" [style.--cat]="catColor(e.category)">
+              <span class="entry-time">{{ clock(e.consumedTime) }}</span>
+              <div class="entry-main">
+                <span class="entry-name">{{ e.name }}</span>
+                <span class="entry-meta mono">{{ e.brand ? e.brand + ' · ' : '' }}{{ e.servingLabel }}</span>
+              </div>
+              <span class="entry-nums mono">{{ e.caffeineMg }} mg<br />{{ e.sugarG }} g</span>
+              <button type="button" class="icon-btn" (click)="remove(e.id)" [attr.aria-label]="'Delete ' + e.name">×</button>
+            </li>
+          }
+        </ul>
+      }
+    </div>
+  </div>
+</section>

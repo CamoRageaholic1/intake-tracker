@@ -1,0 +1,55 @@
+<section class="section">
+  <div class="shell stack-lg">
+    <div>
+      <h1 class="heading">Last fourteen days</h1>
+      <p class="dim">Caffeine per day against the target. Tap a day to open it.</p>
+    </div>
+
+    @if (loading()) {
+      <p class="mute mono">Loading</p>
+    } @else if (failed()) {
+      <p class="dim">The history could not be loaded. Check the connection and come back.</p>
+    } @else {
+      <div class="panel chart-wrap">
+        <svg class="chart" [attr.viewBox]="'0 0 ' + W + ' ' + H" role="img" aria-labelledby="chart-title chart-desc">
+          <title id="chart-title">Caffeine per day, last fourteen days</title>
+          <desc id="chart-desc">Bars show milligrams of caffeine each day. The dashed line is the daily target of {{ settings().caffeineTargetMg }} milligrams.</desc>
+          <line class="chart-base" x1="0" [attr.y1]="baseY" [attr.x2]="W" [attr.y2]="baseY" />
+          <line class="chart-target" x1="0" [attr.y1]="targetY()" [attr.x2]="W" [attr.y2]="targetY()" />
+          <text class="chart-target-label" [attr.x]="W - 2" [attr.y]="targetY() - 4" text-anchor="end">{{ settings().caffeineTargetMg }} mg</text>
+          @for (b of bars(); track b.date) {
+            <g class="chart-bar" [class.over]="b.over" [class.today]="b.isToday" (click)="open(b.date)">
+              <rect [attr.x]="b.x" [attr.y]="b.y" [attr.width]="BAR" [attr.height]="b.h" rx="2" />
+              <text [attr.x]="b.x + BAR / 2" [attr.y]="baseY + 16" text-anchor="middle">{{ b.letter }}</text>
+            </g>
+          }
+        </svg>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-value mono">{{ average() }} mg</span>
+          <span class="stat-label mono">Average on logged days</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value mono">{{ daysOver() }}</span>
+          <span class="stat-label mono">Days over target</span>
+        </div>
+      </div>
+
+      <ul class="choice-list" aria-label="Days">
+        @for (d of newestFirst(); track d.date) {
+          <li>
+            <button type="button" class="choice day" [class.empty]="d.count === 0" (click)="open(d.date)">
+              <span>
+                <span class="choice-name">{{ label(d.date) }}</span>
+                <span class="choice-meta mono">{{ d.count }} {{ d.count === 1 ? 'entry' : 'entries' }}</span>
+              </span>
+              <span class="choice-nums mono">{{ d.caffeineMg }} mg<br />{{ d.sugarG }} g</span>
+            </button>
+          </li>
+        }
+      </ul>
+    }
+  </div>
+</section>

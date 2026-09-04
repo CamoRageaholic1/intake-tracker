@@ -1,0 +1,36 @@
+/**
+ * Intake Tracker on Cloudflare Workers.
+ *
+ * The Angular build is served as static assets. Only /api/* reaches the Worker
+ * script, which talks to the D1 database. There is no login: the log is one
+ * shared, public log by design.
+ *
+ * NAME IS LOAD BEARING. The route intake.camozeroday.dev/* binds to the script
+ * named intake-tracker. Verify a new build under the preview name first
+ * (wrangler deploy --name intake-tracker-next), then deploy under this name.
+ */
+{
+  "name": "intake-tracker",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-09-03",
+  "assets": {
+    "directory": "dist/intake-tracker/browser",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "intake-db",
+      "database_id": "56608cbc-f005-40ae-bf95-371916cfaf69",
+      "migrations_dir": "db/migrations"
+    }
+  ],
+  "vars": {
+    "ENVIRONMENT": "production"
+  },
+  "observability": {
+    "enabled": true
+  }
+}

@@ -1,0 +1,13 @@
+.targets,
+.install {
+  padding: var(--s4);
+}
+
+.targets-note {
+  font-size: var(--fs-xs);
+  line-height: 1.5;
+}
+
+.about-foot {
+  font-size: var(--fs-xs);
+}
