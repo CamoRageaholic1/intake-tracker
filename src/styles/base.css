@@ -1,0 +1,223 @@
+/* ==========================================================================
+   BASE
+   Reset, element defaults, typography, focus, motion. Element selectors only
+   in this file, so any single class in layout or components overrides them.
+   ========================================================================== */
+
+/* ---- Reset -------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+img,
+svg,
+video,
+canvas,
+picture {
+  display: block;
+  max-width: 100%;
+}
+
+img,
+video {
+  height: auto;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+}
+
+/* ---- Document ----------------------------------------------------------- */
+
+html {
+  color-scheme: dark;
+  /* Clears the sticky header when a hash link lands on a section. */
+  scroll-padding-top: 4.5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--ink-900);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---- Headings ----------------------------------------------------------- */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--fs-h1);
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: var(--fs-h2);
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-size: var(--fs-h3);
+}
+
+h4 {
+  font-size: var(--fs-body);
+}
+
+h5,
+h6 {
+  font-size: var(--fs-sm);
+}
+
+/* ---- Prose -------------------------------------------------------------- */
+
+p {
+  text-wrap: pretty;
+}
+
+small {
+  font-size: var(--fs-sm);
+}
+
+code,
+kbd,
+samp,
+pre {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+/* ---- Links -------------------------------------------------------------- */
+
+a {
+  color: var(--sm-yellow);
+  text-decoration: none;
+  text-underline-offset: 3px;
+  transition: color var(--t-fast) var(--ease);
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* ---- Lists -------------------------------------------------------------- */
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+/* ---- Tables ------------------------------------------------------------- */
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+th {
+  text-align: left;
+  font-weight: 600;
+}
+
+/* ---- Selection ---------------------------------------------------------- */
+
+::selection {
+  background: var(--sm-yellow);
+  color: var(--ink-900);
+}
+
+/* ---- Focus -------------------------------------------------------------
+   Applied globally and never removed. If a component needs a different
+   look it must draw a replacement indicator, not delete this one.          */
+
+:focus-visible {
+  outline: 2px solid var(--sm-yellow);
+  outline-offset: 2px;
+  border-radius: var(--r-sm);
+}
+
+/* ---- Motion ------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Two mechanisms, because one is not enough on its own.
+   1. The motion tokens collapse to 1ms, which neutralizes anything built on
+      var(--t-fast), var(--t-mid) or var(--t-slow). Components should always
+      reach for those tokens.
+   2. A safety net for durations written as literals. The doubled :root lifts
+      it above a single-class rule so it wins the cascade without !important. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --t-fast: 1ms;
+    --t-mid: 1ms;
+    --t-slow: 1ms;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  :root:root *,
+  :root:root *::before,
+  :root:root *::after {
+    animation-duration: 1ms;
+    animation-delay: 0ms;
+    animation-iteration-count: 1;
+    transition-duration: 1ms;
+    transition-delay: 0ms;
+    scroll-behavior: auto;
+  }
+}
+
+/* ---- Screen reader only -------------------------------------------------
+   The only positioned rule in the stylesheet layer. Taking the node out of
+   flow is what keeps it off screen while still reachable by assistive tech. */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

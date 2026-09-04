@@ -1,0 +1,32 @@
+.add-note {
+  font-size: var(--fs-xs);
+  letter-spacing: 0.1em;
+}
+
+.confirm {
+  position: sticky;
+  top: calc(3.5rem + env(safe-area-inset-top));
+  z-index: 30;
+  padding: var(--s4);
+  border-left: 3px solid var(--cat);
+  box-shadow: 0 12px 30px rgb(0 0 0 / 0.45);
+}
+
+.confirm-name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  font-weight: 600;
+}
+
+.confirm-nums {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  font-size: var(--fs-sm);
+  color: var(--sm-yellow);
+}
+
+.custom {
+  padding: var(--s4);
+}

@@ -1,0 +1,81 @@
+.chart-wrap {
+  padding: var(--s4) var(--s3) var(--s2);
+}
+
+.chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--font-mono);
+}
+
+.chart-base {
+  stroke: var(--line-hi);
+  stroke-width: 1;
+}
+
+.chart-target {
+  stroke: var(--signal);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+  opacity: 0.8;
+}
+
+.chart-target-label {
+  fill: var(--signal);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+}
+
+.chart-bar rect {
+  fill: var(--sm-yellow);
+  cursor: pointer;
+  transition: opacity var(--t-fast) var(--ease);
+}
+
+.chart-bar.over rect {
+  fill: var(--warn);
+}
+
+.chart-bar text {
+  fill: var(--text-mute);
+  font-size: 9px;
+  text-transform: uppercase;
+}
+
+.chart-bar.today text {
+  fill: var(--sm-yellow);
+}
+
+.chart-bar:hover rect {
+  opacity: 0.8;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s3);
+}
+
+.stat {
+  display: grid;
+  gap: var(--s1);
+  padding: var(--s3) var(--s4);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+}
+
+.stat-value {
+  font-size: 1.25rem;
+}
+
+.stat-label {
+  font-size: var(--fs-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+}
+
+.day.empty {
+  opacity: 0.6;
+}

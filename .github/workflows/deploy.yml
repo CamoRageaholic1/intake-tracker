@@ -1,0 +1,58 @@
+name: Deploy intake.camozeroday.dev
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Install deps
+        run: npm ci --no-audit --no-fund
+
+      - name: Build
+        run: npm run build
+
+      # Migrations run before the new code is live, so a deploy that needs a
+      # schema change never serves against the old shape. wrangler only applies
+      # files it has not recorded in d1_migrations, so this is safe to rerun.
+      - name: Apply D1 migrations
+        env:
+          CF_TOKEN_RAW: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          CLEAN=$(printf '%s' "$CF_TOKEN_RAW" | tr -d '[:space:]')
+          CLEAN=${CLEAN#Bearer}; CLEAN=${CLEAN#bearer}
+          CLEAN=${CLEAN%\"}; CLEAN=${CLEAN#\"}; CLEAN=${CLEAN%\'}; CLEAN=${CLEAN#\'}
+          if [ -z "$CLEAN" ]; then
+            echo "::error::CLOUDFLARE_API_TOKEN is empty. Set it in repository secrets."
+            exit 1
+          fi
+          echo "token length after normalizing: ${#CLEAN}"
+          if ! printf '%s' "$CLEAN" | LC_ALL=C grep -qE '^[A-Za-z0-9_-]+$'; then
+            echo "::error::The secret contains characters that cannot appear in a Cloudflare API token."
+            echo "Re-copy the token VALUE from Cloudflare (not the token ID), with no quotes or Bearer prefix."
+            exit 1
+          fi
+          export CLOUDFLARE_API_TOKEN="$CLEAN"
+          npx wrangler d1 migrations apply intake-db --remote
+
+      - name: Publish to Cloudflare Workers
+        env:
+          CF_TOKEN_RAW: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          CLEAN=$(printf '%s' "$CF_TOKEN_RAW" | tr -d '[:space:]')
+          CLEAN=${CLEAN#Bearer}; CLEAN=${CLEAN#bearer}
+          CLEAN=${CLEAN%\"}; CLEAN=${CLEAN#\"}; CLEAN=${CLEAN%\'}; CLEAN=${CLEAN#\'}
+          export CLOUDFLARE_API_TOKEN="$CLEAN"
+          npx wrangler deploy

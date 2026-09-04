@@ -1,0 +1,8 @@
+# Intake
+
+A caffeine and sugar log at intake.camozeroday.dev. One shared, public list with no accounts.
+Installable as a progressive web app. Built by David Osisek as a small personal utility.
+
+- [Home](https://intake.camozeroday.dev/)
+- [Author](https://camozeroday.dev/)
+- [Drink catalog, JSON](https://intake.camozeroday.dev/api/catalog)

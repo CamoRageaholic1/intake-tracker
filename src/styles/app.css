@@ -1,0 +1,345 @@
+/* ---- App chrome overrides ------------------------------------------------
+   The site tokens are shared with camozeroday.dev. This file narrows the
+   shell for a phone-first app and adds the handful of patterns the pages
+   share: readouts, bars, entry rows, chips, and form controls.
+   ------------------------------------------------------------------------- */
+
+:root {
+  --maxw: 40rem;
+  --gutter: clamp(1rem, 4vw, 1.5rem);
+}
+
+.section {
+  padding-block: var(--s5);
+}
+
+@media (min-width: 640px) {
+  .section {
+    padding-block: var(--s6);
+  }
+}
+
+/* ---- Readouts -------------------------------------------------------- */
+
+.readouts {
+  display: grid;
+  gap: var(--s4);
+}
+
+@media (min-width: 480px) {
+  .readouts {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.readout {
+  display: grid;
+  gap: var(--s2);
+  padding: var(--s4);
+  background: var(--ink-700);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+}
+
+.readout-label {
+  font-size: var(--fs-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+}
+
+.readout-value {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s2);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 9vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.readout-value .unit {
+  font-size: var(--fs-sm);
+  color: var(--text-dim);
+}
+
+.readout-sub {
+  font-size: var(--fs-xs);
+  color: var(--text-dim);
+}
+
+.readout.over .readout-value {
+  color: var(--warn);
+}
+
+.bar {
+  position: relative;
+  height: 6px;
+  overflow: hidden;
+  background: var(--ink-600);
+  border-radius: 3px;
+}
+
+.bar-fill {
+  height: 100%;
+  background: var(--sm-yellow);
+  border-radius: 3px;
+  transition: width var(--t-mid) var(--ease);
+}
+
+.readout.over .bar-fill {
+  background: var(--warn);
+}
+
+/* ---- Entries ---------------------------------------------------------- */
+
+.entries {
+  display: grid;
+  gap: var(--s2);
+  margin-top: var(--s3);
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  gap: var(--s3);
+  align-items: center;
+  padding: var(--s3) var(--s3) var(--s3) var(--s4);
+  background: var(--ink-700);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--cat, var(--line-hi));
+  border-radius: var(--r);
+}
+
+.entry-time {
+  font-size: var(--fs-xs);
+  color: var(--text-mute);
+  white-space: nowrap;
+}
+
+.entry-main {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.entry-name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.entry-meta {
+  overflow: hidden;
+  font-size: var(--fs-xs);
+  color: var(--text-dim);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.entry-nums {
+  font-size: var(--fs-xs);
+  line-height: 1.4;
+  text-align: right;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+/* ---- Buttons and chips ------------------------------------------------ */
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: var(--text-dim);
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--r);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+}
+
+.icon-btn:hover:not(:disabled) {
+  color: var(--text);
+  border-color: var(--line-hi);
+}
+
+.icon-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+
+.chip {
+  min-height: 44px;
+  padding: 0 var(--s4);
+  color: var(--text-dim);
+  background: var(--ink-700);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
+}
+
+.chip[aria-pressed='true'] {
+  color: var(--ink-900);
+  background: var(--sm-yellow);
+  border-color: var(--sm-yellow);
+}
+
+.chip.cat[aria-pressed='true'] {
+  color: var(--ink-900);
+  background: var(--cat);
+  border-color: var(--cat);
+}
+
+/* ---- Forms ------------------------------------------------------------ */
+
+.field {
+  display: grid;
+  gap: var(--s2);
+}
+
+.field-label {
+  font-size: var(--fs-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+}
+
+.input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 var(--s4);
+  color: var(--text);
+  background: var(--ink-700);
+  border: 1px solid var(--line-hi);
+  border-radius: var(--r);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.input::placeholder {
+  color: var(--text-mute);
+}
+
+.input:focus-visible {
+  outline: 2px solid var(--sm-yellow);
+  outline-offset: 1px;
+  border-color: transparent;
+}
+
+.input.mono {
+  font-family: var(--font-mono);
+}
+
+.form-row {
+  display: grid;
+  gap: var(--s3);
+}
+
+@media (min-width: 480px) {
+  .form-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.btn--block {
+  width: 100%;
+  justify-content: center;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* ---- Lists of choices ------------------------------------------------- */
+
+.choice-list {
+  display: grid;
+  gap: var(--s2);
+}
+
+.choice {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--s3);
+  align-items: center;
+  width: 100%;
+  padding: var(--s3) var(--s4);
+  text-align: left;
+  color: var(--text);
+  background: var(--ink-700);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--cat, var(--line-hi));
+  border-radius: var(--r);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
+}
+
+.choice:hover {
+  background: var(--ink-600);
+  border-color: var(--line-hi);
+  border-left-color: var(--cat, var(--line-hi));
+}
+
+.choice-name {
+  display: block;
+}
+
+.choice-meta {
+  display: block;
+  font-size: var(--fs-xs);
+  color: var(--text-dim);
+}
+
+.choice-nums {
+  font-size: var(--fs-xs);
+  line-height: 1.4;
+  text-align: right;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+/* ---- Small utilities ---------------------------------------------------- */
+
+.stack {
+  display: grid;
+  gap: var(--s4);
+}
+
+.stack-lg {
+  display: grid;
+  gap: var(--s6);
+}
+
+.row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}

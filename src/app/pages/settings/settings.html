@@ -1,0 +1,49 @@
+<section class="section">
+  <div class="shell stack-lg">
+    <h1 class="heading">Settings</h1>
+
+    <form class="panel stack targets" (submit)="$event.preventDefault(); save()">
+      <h2 class="eyebrow">Daily targets</h2>
+      <div class="form-row">
+        <div class="field">
+          <label class="field-label mono" for="t-caff">Caffeine, mg</label>
+          <input id="t-caff" class="input mono" type="number" inputmode="numeric" min="1" max="2000" step="1" [value]="caffeine()" (input)="onField(caffeine, $event)" />
+        </div>
+        <div class="field">
+          <label class="field-label mono" for="t-sug">Sugar, g</label>
+          <input id="t-sug" class="input mono" type="number" inputmode="numeric" min="1" max="1000" step="1" [value]="sugar()" (input)="onField(sugar, $event)" />
+        </div>
+      </div>
+      <p class="mute mono targets-note">The FDA cites 400 mg of caffeine a day as a level not generally associated with negative effects for healthy adults.</p>
+      <button type="submit" class="btn btn--primary btn--block" [disabled]="!valid() || store.saving()">
+        {{ store.saving() ? 'Saving' : saved() ? 'Saved' : 'Save targets' }}
+      </button>
+    </form>
+
+    <div class="panel stack install">
+      <h2 class="eyebrow">On your phone</h2>
+      @if (standalone()) {
+        <p class="dim">You are running the installed app. Nothing else to do.</p>
+      } @else if (installEvent()) {
+        <p class="dim">Install it as an app so it opens from the home screen without the browser chrome.</p>
+        <button type="button" class="btn btn--ghost btn--block" (click)="install()">Install</button>
+      } @else if (ios()) {
+        <p class="dim">In Safari, tap the Share button, then <strong>Add to Home Screen</strong>. It opens full screen and works offline for the parts it has already seen.</p>
+      } @else {
+        <p class="dim">In Chrome or Edge, open the browser menu and choose <strong>Install app</strong> or <strong>Add to Home screen</strong>.</p>
+      }
+    </div>
+
+    <div class="stack about">
+      <h2 class="eyebrow">About this log</h2>
+      <p class="dim">
+        One shared list, no accounts. Anyone with the address can read it and add to it, so it
+        holds nothing personal beyond what went in the cup. The catalog values are drawn from
+        manufacturer and FDA published figures and each entry says when it was checked.
+      </p>
+      <p class="mute mono about-foot">
+        Runs on Cloudflare Workers and D1. Part of <a class="link" href="https://camozeroday.dev" rel="noopener">camozeroday.dev</a>.
+      </p>
+    </div>
+  </div>
+</section>

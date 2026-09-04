@@ -1,0 +1,38 @@
+<a class="skip-link mono" href="#main">Skip to content</a>
+
+<header class="app-header">
+  <div class="shell app-header-inner">
+    <a class="wordmark mono" routerLink="/">intake<span class="wordmark-tld">.camozeroday.dev</span></a>
+    <span class="tag">shared log</span>
+  </div>
+</header>
+
+<main id="main" class="app-main" tabindex="-1">
+  <router-outlet />
+</main>
+
+@if (store.error(); as message) {
+  <div class="toast" role="alert">
+    <span>{{ message }}</span>
+    <button type="button" class="toast-close mono" (click)="store.dismissError()" aria-label="Dismiss">Dismiss</button>
+  </div>
+}
+
+<nav class="tabbar" aria-label="Sections">
+  <a class="tab mono" routerLink="/" routerLinkActive="is-here" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v4l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    Today
+  </a>
+  <a class="tab mono" routerLink="/add" routerLinkActive="is-here" ariaCurrentWhenActive="page">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    Add
+  </a>
+  <a class="tab mono" routerLink="/history" routerLinkActive="is-here" ariaCurrentWhenActive="page">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V11M12 19V5M19 19v-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    History
+  </a>
+  <a class="tab mono" routerLink="/settings" routerLinkActive="is-here" ariaCurrentWhenActive="page">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="7" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="17" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    Settings
+  </a>
+</nav>

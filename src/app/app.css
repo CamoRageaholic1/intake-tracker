@@ -1,0 +1,132 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.skip-link {
+  position: absolute;
+  top: var(--s2);
+  left: var(--s2);
+  z-index: 60;
+  padding: var(--s3) var(--s4);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-900);
+  background: var(--sm-yellow);
+  border-radius: var(--r-sm);
+  text-decoration: none;
+  transform: translateY(calc(-100% - var(--s5)));
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  padding-top: env(safe-area-inset-top);
+  background: color-mix(in srgb, var(--ink-800) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+
+.app-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 3.25rem;
+}
+
+.wordmark {
+  color: var(--text);
+  font-size: var(--fs-sm);
+  text-decoration: none;
+}
+
+.wordmark-tld {
+  color: var(--sm-yellow);
+}
+
+.app-main {
+  flex: 1 0 auto;
+  padding-bottom: calc(4.25rem + env(safe-area-inset-bottom));
+}
+
+.app-main:focus {
+  outline: none;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(4.75rem + env(safe-area-inset-bottom));
+  z-index: 50;
+  display: flex;
+  gap: var(--s4);
+  align-items: center;
+  max-width: min(92vw, 34rem);
+  padding: var(--s3) var(--s4);
+  transform: translateX(-50%);
+  color: var(--text);
+  background: var(--ink-600);
+  border: 1px solid var(--line-hi);
+  border-left: 3px solid var(--warn);
+  border-radius: var(--r);
+  font-size: var(--fs-sm);
+}
+
+.toast-close {
+  min-height: 44px;
+  padding: 0 var(--s3);
+  color: var(--sm-yellow);
+  background: none;
+  border: 0;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.tabbar {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 45;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--ink-800);
+  border-top: 1px solid var(--line);
+}
+
+.tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 3.75rem;
+  color: var(--text-mute);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: color var(--t-fast) var(--ease);
+}
+
+.tab svg {
+  width: 22px;
+  height: 22px;
+}
+
+.tab.is-here {
+  color: var(--sm-yellow);
+}
+
+.tab:hover {
+  color: var(--text);
+}
